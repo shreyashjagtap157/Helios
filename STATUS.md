@@ -54,12 +54,14 @@
 - The final PR #117 head passed hosted repository validation (run 46276702891), and the merge commit passed post-merge validation (run 46276787203).
 - The repository workflow publishes one stable `docs` check. A November 2 server-side readback reported legacy required contexts (`check`, `test`, `clippy`, `fmt`); later PR metadata reported a blocked mergeability state, but the merge API accepted the merge. Current branch-protection settings cannot be independently read through the available integration, so their exact present state is unresolved.
 - PR #117's two perception-schema findings (digest binding and unique candidate identifiers) were addressed through HEL-PER-009..011, a semantic validation contract and explicit negative/positive test requirements; both review threads were resolved before merge.
-- The merged baseline now contains detailed project lifecycle, branching, testing, deployment and roadmap documents.
+- The merged baseline contains the detailed roadmap, specification/implementation lifecycle, branching/release policy, testing/validation strategy, local deployment plan and semantic observation validation contract.
+- Six focused research/spike branches have been created, each with an `EXPERIMENT.md` scope and exit criteria: first-domain fixtures, Rust core, Datalog comparison, storage/provenance, ephemeral-memory lifecycle and NPB sandbox feasibility.
+- Current stable `main` head is `197d731b343dfc8c1d8fe88f98552ef3e92e6b99`; repository validation passed on this exact commit (run 46277422016). The `dev` mirror passed on the same SHA (run 46277428725).
 - Because the current branch-protection configuration is not readable through the available integration, the repository owner should manually audit required checks and confirm that they correspond to actual CI jobs. Do not infer that the legacy check migration was saved.
 
 ## Current work phase
 
-Architecture, research and project-governance refinement. The symbolic core, restricted NPB boundary, ephemeral-by-default memory policy, Phase A foundation and semantic observation validation are specified. The detailed roadmap and lifecycle policies are proposed on the experimental branch. Phase A remains unimplemented; Rust and a Datalog engine remain candidates pending a bounded comparison spike. No Rust workspace, runtime, model deployment, cognitive memory subsystem or hardware integration has been created.
+Architecture, research and project-governance refinement. The symbolic core, restricted NPB boundary, ephemeral-by-default memory policy, Phase A foundation, semantic observation validation and detailed project roadmap are merged into `main`. The six experiment branches contain plans only; no runtime implementation has started. Phase A remains unimplemented; Rust and a Datalog engine remain candidates pending bounded comparison spikes. No Rust workspace, runtime, model deployment, cognitive memory subsystem or hardware integration has been created.
 
 ## Evidence policy
 
