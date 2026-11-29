@@ -35,7 +35,7 @@ required = %w[
   docs/RESEARCH_REGISTER.md docs/NON_TRAINING_COMPLIANCE.md
   docs/PHASE_A_FOUNDATION.md docs/DEVELOPMENT_LIFECYCLE.md
   docs/BRANCHING_AND_RELEASE.md docs/TESTING_AND_VALIDATION.md
-  docs/LOCAL_DEPLOYMENT.md docs/architecture/NEURAL_PERCEPTION_BOUNDARY.md
+  docs/LOCAL_DEPLOYMENT.md docs/EXPERIMENT_BRANCHES.md docs/architecture/NEURAL_PERCEPTION_BOUNDARY.md
   docs/architecture/OBSERVATION_SEMANTIC_VALIDATION.md
   schemas/perception-observation.schema.json
   .github/CODEOWNERS .github/PULL_REQUEST_TEMPLATE.md
