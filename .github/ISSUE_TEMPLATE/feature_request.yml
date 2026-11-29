@@ -48,7 +48,7 @@ body:
     id: nontraining
     attributes:
       label: Non-training compatibility
-      description: Explain how the proposal avoids training, pretrained models, learned embeddings, and model inference dependencies.
+      description: Explain how the proposal avoids all training/adaptation and any inference outside the isolated NPB perception exception. Identify any proposed model, artifact, runtime, dependency or network behavior.
     validations:
       required: true
   - type: textarea

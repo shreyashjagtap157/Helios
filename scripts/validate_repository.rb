@@ -1,6 +1,7 @@
 #!/usr/bin/env ruby
 # Dependency-free repository checks for the Helios design-only baseline.
 require 'yaml'
+require 'json'
 require 'uri'
 require 'open3'
 require 'pathname'
@@ -32,6 +33,11 @@ required = %w[
   README.md HELIOS_MASTER_SPEC.md ROADMAP.md DECISIONS.md STATUS.md
   ISSUES.md SECURITY.md CONTRIBUTING.md CHANGELOG.md NOTICE
   docs/RESEARCH_REGISTER.md docs/NON_TRAINING_COMPLIANCE.md
+  docs/PHASE_A_FOUNDATION.md docs/DEVELOPMENT_LIFECYCLE.md
+  docs/BRANCHING_AND_RELEASE.md docs/TESTING_AND_VALIDATION.md
+  docs/LOCAL_DEPLOYMENT.md docs/architecture/NEURAL_PERCEPTION_BOUNDARY.md
+  docs/architecture/OBSERVATION_SEMANTIC_VALIDATION.md
+  schemas/perception-observation.schema.json
   .github/CODEOWNERS .github/PULL_REQUEST_TEMPLATE.md
 ]
 required.each do |path|
@@ -198,6 +204,26 @@ if spec_path.file?
   (1..10).each do |n|
     id = format('HEL-NTR-%03d', n)
     fail_check(errors, "Missing non-training requirement: #{id}") unless ids.include?(id)
+  end
+  (1..11).each do |n|
+    id = format('HEL-PER-%03d', n)
+    fail_check(errors, "Missing perception requirement: #{id}") unless ids.include?(id)
+  end
+end
+checks += 1
+
+# Validate the PerceptionObservation schema and require the application-level invariants
+# that JSON Schema cannot portably express (digest equality and unique candidate IDs).
+schema_path = ROOT.join('schemas/perception-observation.schema.json')
+if schema_path.file?
+  begin
+    schema = JSON.parse(read_text(schema_path, errors))
+    fail_check(errors, 'PerceptionObservation schema must use JSON Schema 2020-12') unless schema['$schema'] == 'https://json-schema.org/draft/2020-12/schema'
+    fail_check(errors, 'PerceptionObservation schema must reject undeclared root properties') unless schema['additionalProperties'] == false
+    fail_check(errors, 'PerceptionObservation schema must describe digest binding semantic validation') unless schema.dig('properties', 'capture', 'properties', 'content_ref', 'description').to_s.include?('raw_input_sha256')
+    fail_check(errors, 'PerceptionObservation schema must describe candidate identifier uniqueness') unless schema.dig('properties', 'candidates', 'description').to_s.include?('unique')
+  rescue JSON::ParserError => e
+    fail_check(errors, "Invalid PerceptionObservation JSON schema: #{e.message}")
   end
 end
 checks += 1

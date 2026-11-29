@@ -31,10 +31,14 @@ Closes #
 
 ## Helios constraints
 
-- [ ] No training, fine-tuning, pretrained-model inference, learned embeddings, or model inference service was introduced.
+- [ ] No model training, fine-tuning, parameter adaptation or learned cognitive embedding was introduced.
+- [ ] Any frozen-model inference is confined to the approved isolated NPB perception role; otherwise no model inference dependency was introduced.
 - [ ] No proposed capability is described as implemented without source and test evidence.
 - [ ] No privileged hardware or operating-system action bypasses the independent authorization boundary.
-- [ ] Relevant requirements, decisions, status, and roadmap records were updated.
+- [ ] Relevant requirements, decisions, status, roadmap, research register and changelog records were updated.
+- [ ] If behavior/specification changed, affected schemas, migrations and regression tests were updated.
+- [ ] All blocking review findings are resolved and required CI checks passed on this exact PR head SHA.
+- [ ] Compatibility, rollback and local deployment impact were assessed.
 - [ ] Security, privacy, failure behavior, and limitations were considered.
 
 ## Review checklist
