@@ -46,13 +46,13 @@
 ## Repository governance findings
 
 - `main` is the sole stable authoritative branch by approved DEC-015.
-- `dev` remains synchronized with the former `main` baseline and is transitional; it is not a second authority.
+- `dev` is synchronized with `main` at the time of the latest branch synchronization and is transitional; it is not a second authority.
 - PR #117 (symbolic core, NPB, ephemeral memory, roadmap and governance) was merged into `main` on 2026-11-29 as merge commit `0015a36dc8169f2cf35f34f55bf00b7fee4a88d8`. The merged work is specification/documentation only; it did not implement a runtime.
-- PR #117's hosted repository validation workflow passed on its submitted commits, but its latest commit has no legacy commit-status contexts. GitHub reports the PR as mergeable at the diff level but blocked by required checks.
-- The repository workflow currently publishes one stable `docs` check. Protected `main` still expects legacy `check`, `test`, `clippy` and `fmt` contexts. This mismatch requires owner action in GitHub branch protection settings; no fake checks or bypass are permitted.
-- PR #117 received two actionable review findings on the perception schema: bind `capture.content_ref` to `capture.raw_input_sha256`, and reject duplicate candidate identifiers. The specification branch now defines mandatory semantic admission checks and adds HEL-PER-009 through HEL-PER-011 plus a dedicated semantic validation contract. These changes require fresh CI and review confirmation.
+- The final PR #117 head passed hosted repository validation (run 46276702891), and the merge commit passed post-merge validation (run 46276787203).
+- The repository workflow publishes one stable `docs` check. A November 2 server-side readback reported legacy required contexts (`check`, `test`, `clippy`, `fmt`); later PR metadata reported a blocked mergeability state, but the merge API accepted the merge. Current branch-protection settings cannot be independently read through the available integration, so their exact present state is unresolved.
+- PR #117's two perception-schema findings (digest binding and unique candidate identifiers) were addressed through HEL-PER-009..011, a semantic validation contract and explicit negative/positive test requirements; both review threads were resolved before merge.
 - The merged baseline now contains detailed project lifecycle, branching, testing, deployment and roadmap documents.
-- The PR merge endpoint accepted the merge although GitHub had previously reported the PR as blocked by stale required contexts. The repository's exact required-check configuration remains unreadable through the available integration and should be audited manually; do not infer that the legacy check migration was saved.
+- Because the current branch-protection configuration is not readable through the available integration, the repository owner should manually audit required checks and confirm that they correspond to actual CI jobs. Do not infer that the legacy check migration was saved.
 
 ## Current work phase
 
