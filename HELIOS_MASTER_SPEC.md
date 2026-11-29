@@ -708,6 +708,9 @@ These identifiers are stable requirement anchors. Future detailed requirements m
 - HEL-PER-006: Perception failure/unsupported input yields unavailable/unknown; no silent model fallback.
 - HEL-PER-007: Hashes establish integrity, not truth or source authenticity.
 - HEL-PER-008: Model artifacts, runtime, backend, precision/quantization and inference configuration are pinned and re-admitted on change.
+- HEL-PER-009: The trusted observation admission validator enforces cross-field invariants that JSON Schema cannot express, including equality between the content reference digest and raw-input digest.
+- HEL-PER-010: Candidate identifiers are unique within each observation, and every candidate-local reference resolves to exactly one compatible candidate before the observation is admitted.
+- HEL-PER-011: Observation admission rejects duplicate JSON object keys, invalid/non-finite numeric values, malformed references and unsupported format values; structural schema validation alone is insufficient.
 
 ### Cognition
 - HEL-COG-001: A cognitive executive coordinates requests, goals and subsystem operations.
