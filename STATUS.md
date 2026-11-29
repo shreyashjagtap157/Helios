@@ -34,6 +34,9 @@
 - DEC-012: frozen foundation models are permitted only as isolated perception peripherals producing untrusted observations.
 - DEC-013: cognitive memory is ephemeral by default; durable cross-task/session retention is opt-in.
 - DEC-014: PerceptionObservation v1 uses JSON Schema 2020-12, RFC 8785 JCS canonicalization and SHA-256 digests.
+- DEC-015: `main` is the sole stable authoritative branch; experiments remain on offshoot branches until reviewed and validated.
+- DEC-016: requirement/specification/implementation changes follow the documented research-to-release lifecycle and explicit conflict reconciliation.
+- DEC-017: no force-push, fabricated CI check or intentional branch-protection bypass is permitted.
 
 - No training of any model.
 - No training, fine-tuning or neural inference outside the NPB.
