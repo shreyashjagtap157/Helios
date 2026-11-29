@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-29 — Project lifecycle, roadmap and integration governance
+
+- Expanded the master roadmap into evidence-gated phases from repository governance and requirements through research, specifications, spikes, symbolic core, knowledge/memory, reasoning, interaction, optional perception, action execution, hardware, local deployment and future OS evaluation.
+- Added controlled specification/implementation lifecycle, conflict-resolution and documentation synchronization procedures.
+- Added stable-`main` branching, PR integration, testing/validation and local deployment policies.
+- Added explicit semantic observation validation requirements for content digest binding, unique candidate IDs and typed reference integrity; JSON Schema alone does not enforce these cross-field invariants.
+- Recorded DEC-015 through DEC-017 for stable-main governance and evidence-preserving integration.
+- No runtime implementation was started; all new implementation and deployment phases remain plans.
+
 ## 2026-11-05 — Symbolic core, perception boundary and ephemeral memory specification
 
 - Approved DEC-012: frozen foundation-model inference is confined to an isolated, local-only, network-denied NPB and produces only untrusted observations with no authority.
