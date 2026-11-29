@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-29 — Stable specification baseline integrated
+
+- Merged PR #117 into `main` as `0015a36dc8169f2cf35f34f55bf00b7fee4a88d8`.
+- Confirmed post-merge repository validation workflow success on the merge commit (run 46276787203).
+- Created six research/spike branches from the new stable `main` baseline; they contain no runtime implementation yet.
+- The project remains in research/specification refinement; Phase A implementation has not started.
+
 ## 2026-11-29 — Project lifecycle, roadmap and integration governance
 
 - Expanded the master roadmap into evidence-gated phases from repository governance and requirements through research, specifications, spikes, symbolic core, knowledge/memory, reasoning, interaction, optional perception, action execution, hardware, local deployment and future OS evaluation.
