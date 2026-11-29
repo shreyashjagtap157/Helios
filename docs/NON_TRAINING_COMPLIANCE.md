@@ -1,6 +1,6 @@
 # Helios Non-Training and Perception Compliance Policy
 
-**Status:** Normative implementation policy derived from HEL-NTR-001 through HEL-NTR-010 and HEL-PER-001 through HEL-PER-008.  
+**Status:** Normative implementation policy derived from HEL-NTR-001 through HEL-NTR-010 and HEL-PER-001 through HEL-PER-011.  
 **Project phase:** Design only. No implementation or automated compliance gate currently exists.  
 **Authority:** HELIOS_MASTER_SPEC.md is the canonical requirements source.
 
