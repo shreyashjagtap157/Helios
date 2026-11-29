@@ -28,6 +28,7 @@ No Helios implementation has started. No subsystem, operating system, cognitive 
 12. **[docs/TESTING_AND_VALIDATION.md](docs/TESTING_AND_VALIDATION.md)** — layered testing and evidence requirements.
 13. **[docs/LOCAL_DEPLOYMENT.md](docs/LOCAL_DEPLOYMENT.md)** — future local installation, update, recovery and operations.
 14. **[docs/architecture/OBSERVATION_SEMANTIC_VALIDATION.md](docs/architecture/OBSERVATION_SEMANTIC_VALIDATION.md)** — cross-field and semantic checks beyond JSON Schema.
+15. **[docs/EXPERIMENT_BRANCHES.md](docs/EXPERIMENT_BRANCHES.md)** — active research/spike branch register and experiment ordering.
 
 ## Repository validation
 
