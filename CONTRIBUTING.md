@@ -29,6 +29,16 @@ Before proposing a library, SDK, plugin, operating-system service or external se
 
 ## Scope discipline
 
-Do not introduce model training, model inference, pretrained models, learned embeddings, model weights or model-based services. Do not add privileged device-control paths without an explicit capability and safety design.
+Do not introduce training, fine-tuning, adaptation, learned cognitive embeddings or model inference outside the approved NPB. Any NPB dependency/artifact requires the full admission and isolation review in the compliance policy. Do not add privileged device-control paths without an explicit capability and safety design.
 
 The master specification is authoritative. Update the decision and status registers when an approved project decision or verified state changes.
+
+
+## Branch and change workflow
+
+- `main` is the only stable branch. Create a focused offshoot branch from current `main` for research, spikes, architecture or feature work.
+- Do not push experiments directly to `main`; use a pull request.
+- Every change must identify requirement IDs, decision references, scope and exit criteria.
+- If implementation conflicts with a specification, stop integration and follow [docs/DEVELOPMENT_LIFECYCLE.md](docs/DEVELOPMENT_LIFECYCLE.md).
+- Follow [docs/BRANCHING_AND_RELEASE.md](docs/BRANCHING_AND_RELEASE.md) and [docs/TESTING_AND_VALIDATION.md](docs/TESTING_AND_VALIDATION.md).
+- Never force-push shared history, bypass branch protection or fabricate required CI checks.
