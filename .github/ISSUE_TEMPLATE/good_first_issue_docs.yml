@@ -41,7 +41,7 @@ body:
         - [ ] The change is limited to the stated documentation scope.
         - [ ] Technical statements have authoritative sources or are clearly marked as proposals.
         - [ ] Requirement IDs and cross-references remain consistent.
-        - [ ] No prohibited training or pretrained-model dependency is introduced.
+        - [ ] No training, fine-tuning or adaptation is introduced; any frozen-model inference remains confined to the approved NPB perception role.
         - [ ] No planned capability is described as implemented.
         - [ ] Links and Markdown render correctly.
     validations:
