@@ -759,19 +759,15 @@ Every phase report includes:
 
 The next work should proceed in this order:
 
-1. Reconcile PR #117 with `main`, including its outstanding schema review findings.
-2. Resolve the branch-protection mismatch between legacy required contexts (`check`, `test`, `clippy`, `fmt`) and the current `docs` workflow. Do not fake checks or bypass protection.
-3. Integrate the approved NPB, symbolic-core and ephemeral-memory specification only after review and CI gates are genuinely satisfied.
-4. Merge the detailed roadmap and governance documents into the stable baseline.
-5. Create focused research/spike branches from the newly updated `main`:
-   - `research/first-domain-and-acceptance-fixtures`
-   - `spike/rust-core-feasibility`
-   - `spike/datalog-engine-comparison`
-   - `spike/ephemeral-memory-lifecycle`
-   - `spike/npb-sandbox-feasibility`
-6. Do not implement all five in parallel before the first domain and test fixtures are selected. Run the domain and core/rule/storage spikes first; NPB remains optional.
-7. Approve Phase A technology choices and freeze the Phase A specification.
-8. Begin the Phase A vertical slice on a feature branch and merge small validated increments.
+1. PR #117 has been merged into `main` as `0015a36dc8169f2cf35f34f55bf00b7fee4a88d8`; its two schema review findings were addressed with explicit semantic-validation requirements.
+2. Verify the protected-main required-check configuration manually. The merge API accepted PR #117 despite an earlier `mergeable_state=blocked` report; do not assume the stale `check`, `test`, `clippy`, `fmt` contexts were corrected.
+3. Six focused research/spike branches have been created from the merged `main` baseline: first-domain fixtures, Rust core feasibility, Datalog comparison, storage/provenance, ephemeral-memory lifecycle and NPB sandbox feasibility.
+4. Start with the first-domain and acceptance-fixture research. Do not run all spikes in parallel before shared fixtures and domain semantics are stable.
+5. Run Rust, Datalog and storage/provenance comparisons against the same bounded fixture set.
+6. Run the memory lifecycle spike independently against the approved ephemeral-by-default policy.
+7. Keep NPB sandbox feasibility optional and isolated; do not make it a Phase A dependency.
+8. Review experimental results, record ADRs, update the master specification and freeze Phase A contracts.
+9. Begin the Phase A vertical slice on a new feature branch from current `main`; merge small validated increments.
 
 ## 18. Definition of project completion
 
