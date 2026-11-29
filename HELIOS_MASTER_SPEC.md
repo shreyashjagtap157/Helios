@@ -635,20 +635,25 @@ Perception accuracy is measured independently against representative labelled da
 
 ## 17. Initial implementation philosophy
 
-The first implementation should prove a narrow vertical slice on existing operating systems:
+The first implementation milestone is Phase A: prove a narrow deterministic symbolic foundation on an existing operating system. Phase A is intentionally smaller than the complete cognitive/action architecture.
+
+Phase A must demonstrate:
 
 1. A local Helios process starts and accepts a structured request.
-2. It stores explicit facts with source and timestamp.
-3. It answers a bounded logical query with a traceable derivation.
-4. It records the event in task-ephemeral episodic context; durable retention requires explicit authorization.
-5. It creates a small plan over a typed action model.
-6. It requests permission for a harmless, reversible action.
-7. It invokes a mock device adapter.
-8. It verifies the mock result and records the execution.
-9. It survives restart with its knowledge and audit history intact.
-10. It runs without model training or neural inference in the symbolic core; the NPB is optional and not required for this first vertical slice.
+2. It accepts and stores task-scoped typed facts/claims with explicit source provenance.
+3. It answers a bounded logical query using one declared rule-evaluation path.
+4. It emits a deterministic, inspectable derivation trace linked to premises and rule version.
+5. It preserves contradictory evidence without silent overwrite or unrestricted inference.
+6. It invalidates dependent conclusions when a premise is retracted or revised.
+7. It maintains task-scoped ephemeral memory with explicit expiry and cleanup.
+8. It restarts without restoring cognitive memory when no persistence grant exists.
+9. It operates with the NPB disabled and without any model inference dependency in the symbolic core.
 
-This is the first meaningful acceptance milestone. It is not a complete intelligence system and must not be described as one.
+Phase A explicitly excludes general planning, real or mock device actions, privileged hardware access, persistent cognitive memory, broad natural-language interaction and mandatory NPB integration. Those are later milestones with their own contracts and acceptance gates.
+
+A subsequent action-execution milestone may add a typed action model, a separate policy/action broker, an exact authorization flow, mock adapters, postcondition verification and a separate action audit store. It must not be folded into Phase A merely to create a larger demonstration. Real hardware remains later still and requires simulation, safety review and hardware-in-the-loop evidence.
+
+Phase A is the first meaningful acceptance milestone. It is not a complete intelligence system and must not be described as one.
 
 
 ## 18. Research requirements before major implementation
