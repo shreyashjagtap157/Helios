@@ -8,9 +8,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        Helios prohibits model training, fine-tuning, pretrained-model inference,
-        learned embeddings, and model-based inference services. Proposals must respect
-        this constraint and preserve independent authorization for privileged actions.
+        Helios prohibits all model training, fine-tuning and parameter adaptation.
+        Frozen model inference is permitted only inside the isolated NPB for perception,
+        never for cognition, planning, decisions, memory or action authority. Proposals
+        must preserve independent authorization for privileged actions.
   - type: textarea
     id: problem
     attributes:
