@@ -1,6 +1,6 @@
 # Helios Neural Perception Boundary (NPB)
 
-**Status:** Normative design derived from HEL-PER-001 through HEL-PER-008.  
+**Status:** Normative design derived from HEL-PER-001 through HEL-PER-011.  
 **Authority:** HELIOS_MASTER_SPEC.md.  
 **Implementation:** Not implemented.
 
