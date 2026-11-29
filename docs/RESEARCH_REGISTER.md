@@ -62,6 +62,17 @@ Research task-scoped memory allocation, deterministic expiry, crash cleanup, cro
 
 Research: compare Rust and C boundaries; Soufflé and Rust-native Datalog; process isolation/capability systems/IOMMU/DMA/firmware trust; select host OS after a representative vertical slice.
 
+## Isolation, least privilege and local persistence
+
+- NIST SP 800-190, Application Container Security Guide: https://csrc.nist.gov/pubs/sp/800/190/final
+  - Research relevance: container threat model and operational controls. Containerization is not, by itself, proof that the NPB is isolated; evaluate the actual host OS controls and negative-access tests.
+- NIST SP 800-53 Rev. 5, Access Control AC-5 and AC-6: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - Research relevance: separation of duties and least privilege as system-process controls. Tailor controls to the single-user local product rather than claiming formal compliance.
+- NIST least-privilege definition: https://csrc.nist.gov/glossary/term/least_privilege
+  - Research relevance: grant each process only the resources and authorizations required for its function.
+- SQLite Write-Ahead Logging: https://www.sqlite.org/wal.html
+  - Research relevance: local transactional concurrency and checkpoint behavior; WAL is unsuitable for network filesystems and must be evaluated against the target durability model.
+
 ## Planning, interaction and classical perception
 
 Research PDDL/HTN planning, deterministic grammars/semantic parsing, classical vision/signal processing, causal models and structural analogy.
