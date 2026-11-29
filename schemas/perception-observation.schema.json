@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/shreyashjagtap157/Helios/blob/main/schemas/perception-observation.schema.json",
   "title": "Helios PerceptionObservation v1",
-  "description": "Untrusted, task-ephemeral candidate observations. Structural validity is not truth or authority.",
+  "description": "Untrusted, task-ephemeral candidate observations. Structural validity is not truth or authority. Cross-field digest binding and candidate identifier uniqueness are enforced by the trusted semantic admission validator, not by JSON Schema alone.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -89,7 +89,8 @@
         },
         "content_ref": {
           "type": "string",
-          "pattern": "^sha256:[0-9a-f]{64}$"
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "description": "Opaque content-addressed reference. Its sha256 digest MUST exactly equal capture.raw_input_sha256; enforced by semantic admission validation."
         }
       }
     },
@@ -305,7 +306,8 @@
             "$ref": "#/$defs/relation"
           }
         ]
-      }
+      },
+      "description": "Candidate identifiers MUST be unique within this array and all local references MUST resolve to exactly one compatible candidate; enforced by semantic admission validation."
     },
     "epistemic_status": {
       "const": "UNTRUSTED_CANDIDATE"
