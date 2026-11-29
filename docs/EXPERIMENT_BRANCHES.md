@@ -1,6 +1,6 @@
 # Experimental Branch Register
 
-All branches below were created from the stable `main` baseline at `a4f8d1cf79070de8a5835d2a29ba02490a546a39`. Each is an isolated research/spike workspace. Branch creation does not imply implementation, validation or approval.
+The branches below were initially created from the merged stable `main` baseline and fast-forwarded to `f8da79fc47940dcda954b810aa32548e28fa7348` before their experiment plans were committed. They are isolated research/spike workspaces. Branch creation does not imply implementation, validation or approval.
 
 | Branch | Question | Deliverable | Merge policy |
 |---|---|---|---|
