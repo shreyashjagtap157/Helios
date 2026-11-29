@@ -3,7 +3,7 @@
 **Document status:** Authoritative design baseline  
 **Project phase:** Concept and specification only — pre-implementation  
 **Intended owner:** Personal project  
-**Last updated:** 2026-11-05  
+**Last updated:** 2026-11-29  
 **Normative authority:** This document is the sole source of truth for Helios requirements and architecture.  
 **Implementation status:** No Helios implementation has begun. No code, prototype, subsystem, operating system, or hardware integration is accepted as implemented merely because an earlier repository contained a similarly named directory, archive, experiment, or design sketch.
 
