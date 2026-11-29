@@ -21,6 +21,14 @@ This register tracks choices that govern the project. The master specification r
 | DEC-013 | Cognitive memory is ephemeral by default. Cross-task/session episodic, semantic, procedural, prospective and autobiographical retention requires explicit scoped opt-in authorization. Safety/action audit records are separate and are not implicit cognitive memory. | Prevents uncontrolled persistent cognitive flow and silent memory promotion. | Approved |
 | DEC-014 | PerceptionObservation v1 uses JSON validated by JSON Schema 2020-12, RFC 8785 JCS canonicalization and SHA-256 digests for raw-input and envelope integrity. Protobuf is deferred until a canonical integrity profile is defined and tested. | Establishes a versioned, language-neutral and hashable observation contract. | Approved |
 
+## Approved governance decisions
+
+| ID | Decision | Rationale | Status |
+|---|---|---|---|
+| DEC-015 | `main` is the sole stable authoritative branch. All research, spikes, architecture proposals and feature work remain on short-lived offshoot branches until reviewed, validated and merged through a protected PR. | Prevents experimental work and unverified changes from becoming the project baseline. | Approved 2026-11-29 |
+| DEC-016 | Requirements and specifications follow a controlled lifecycle: research, proposal, approval, specification, implementation, testing, validation and release. Conflicts require explicit classification, an ADR/decision update, spec/test/migration reconciliation and regression evidence. | Keeps implementation and documentation consistent as research and features evolve. | Approved 2026-11-29 |
+| DEC-017 | No branch-protection bypass, force-push or fabricated CI check is permitted to make an integration appear valid. | Preserves auditability and prevents false validation evidence. | Approved 2026-11-29 |
+
 ## Proposed decisions
 
 | ID | Proposal | Reason | Required evidence |
