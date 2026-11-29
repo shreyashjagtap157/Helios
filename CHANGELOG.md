@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-11-29 — Stable specification baseline integrated
+- Reconciled the master specification's initial vertical slice with the approved Phase A boundary: the first milestone is symbolic facts/provenance/rules/contradiction/ephemeral memory; planning and mock device actions are deferred to a later separately gated milestone.
 
 - Merged PR #117 into `main` as `0015a36dc8169f2cf35f34f55bf00b7fee4a88d8`.
 - Confirmed post-merge repository validation workflow success on the merge commit (run 46276787203).
