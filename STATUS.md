@@ -56,7 +56,7 @@
 - PR #117's two perception-schema findings (digest binding and unique candidate identifiers) were addressed through HEL-PER-009..011, a semantic validation contract and explicit negative/positive test requirements; both review threads were resolved before merge.
 - The merged baseline contains the detailed roadmap, specification/implementation lifecycle, branching/release policy, testing/validation strategy, local deployment plan and semantic observation validation contract.
 - Six focused research/spike branches have been created, each with an `EXPERIMENT.md` scope and exit criteria: first-domain fixtures, Rust core, Datalog comparison, storage/provenance, ephemeral-memory lifecycle and NPB sandbox feasibility.
-- Current stable `main` head is `197d731b343dfc8c1d8fe88f98552ef3e92e6b99`; repository validation passed on this exact commit (run 46277422016). The `dev` mirror passed on the same SHA (run 46277428725).
+- The repository validator passed on the reviewed `main` content revision `197d731b343dfc8c1d8fe88f98552ef3e92e6b99` (run 46277422016); the subsequent status-only refresh is covered by the current CI run.
 - Because the current branch-protection configuration is not readable through the available integration, the repository owner should manually audit required checks and confirm that they correspond to actual CI jobs. Do not infer that the legacy check migration was saved.
 
 ## Current work phase
