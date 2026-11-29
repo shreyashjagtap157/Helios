@@ -47,12 +47,12 @@
 
 - `main` is the sole stable authoritative branch by approved DEC-015.
 - `dev` remains synchronized with the former `main` baseline and is transitional; it is not a second authority.
-- `architecture/symbolic-core-npb-ephemeral-memory-2026-11-05` contains a specification-only proposal originally 13 commits ahead of `main`, tracked by PR #117.
+- PR #117 (symbolic core, NPB, ephemeral memory, roadmap and governance) was merged into `main` on 2026-11-29 as merge commit `0015a36dc8169f2cf35f34f55bf00b7fee4a88d8`. The merged work is specification/documentation only; it did not implement a runtime.
 - PR #117's hosted repository validation workflow passed on its submitted commits, but its latest commit has no legacy commit-status contexts. GitHub reports the PR as mergeable at the diff level but blocked by required checks.
 - The repository workflow currently publishes one stable `docs` check. Protected `main` still expects legacy `check`, `test`, `clippy` and `fmt` contexts. This mismatch requires owner action in GitHub branch protection settings; no fake checks or bypass are permitted.
 - PR #117 received two actionable review findings on the perception schema: bind `capture.content_ref` to `capture.raw_input_sha256`, and reject duplicate candidate identifiers. The specification branch now defines mandatory semantic admission checks and adds HEL-PER-009 through HEL-PER-011 plus a dedicated semantic validation contract. These changes require fresh CI and review confirmation.
-- The architecture branch now contains detailed project lifecycle, branching, testing, deployment and roadmap documents. It remains experimental until merged.
-- The current GitHub connector cannot update protected-branch settings; an earlier sudo-mode/MFA challenge also prevented saving the check migration. The repository owner must reconcile required checks with the actual workflow.
+- The merged baseline now contains detailed project lifecycle, branching, testing, deployment and roadmap documents.
+- The PR merge endpoint accepted the merge although GitHub had previously reported the PR as blocked by stale required contexts. The repository's exact required-check configuration remains unreadable through the available integration and should be audited manually; do not infer that the legacy check migration was saved.
 
 ## Current work phase
 
