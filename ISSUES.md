@@ -2,38 +2,38 @@
 
 This file tracks design questions, not software defects. No implementation has started.
 
-## P0 — Resolve before the first prototype
+## P0 — Resolve before Phase A implementation
 
-- Define the first concrete personal use case.
-- Select the first supported reasoning domain.
-- Define strict non-training conformance checks for every dependency.
-- Select one existing host operating system.
-- Define the first hardware target and device classes.
-- Specify the knowledge record, provenance and contradiction model.
-- Specify the first reasoning engine and acceptance suite.
-- Define the action broker and authorization protocol.
-- Define what the system must do when intent is ambiguous or device state is unknown.
-- Complete the GitHub sudo-mode passkey/MFA challenge, then replace the four obsolete required contexts (`check`, `test`, `clippy`, `fmt`) with the already-passing `docs` check while preserving all other `main` branch protection settings.
+- Select the first concrete personal use case and bounded reasoning domain.
+- Define the initial structured request and acceptance-fixture format.
+- Confirm the initial host operating system and target development profile.
+- Finalize typed claim/fact, provenance, contradiction and retraction semantics.
+- Complete the Rust/core, rule-engine and local-storage feasibility comparisons.
+- Freeze the Phase A specification and requirement-to-test traceability.
+- Align protected-main required status contexts with actual repository CI jobs; the current configuration cannot be independently read through the available integration and requires owner audit.
 
-## P1 — Research and architecture
+## P1 — Research and architecture expansion
 
-- Compare Datalog, ASP and rule engines.
-- Compare SAT/SMT and constraint-solving options.
-- Evaluate classical planning and hierarchical task planning.
-- Evaluate explicit temporal and causal models.
-- Design working, episodic, semantic and procedural memory.
-- Research natural-language parsing without neural models.
-- Evaluate non-trained image/audio processing only if required by initial use cases.
-- Compare local databases and event-sourcing approaches.
+- Compare Datalog engines and supported semantics using the approved shared fixtures.
+- Compare SAT/SMT and constraint-solving options only for concrete use cases.
+- Evaluate classical and hierarchical planning after the Phase A core is stable.
+- Evaluate explicit temporal, spatial and causal models.
+- Design working, episodic, semantic, procedural and prospective memory lifecycles.
+- Research bounded natural-language parsing without neural cognition.
+- Evaluate classical/non-trained image and audio processing only if required.
+- Compare local databases, provenance storage and migration approaches.
 - Evaluate plugin isolation and capability security.
+- Prototype the optional NPB sandbox with a dummy process before any model artifact is considered.
 
-## P2 — Hardware and operating-system ecosystem
+## P2 — Action, hardware and operating-system ecosystem
 
+- Define the typed action model and independent policy/action broker.
+- Define exact authorization binding, action audit and postcondition verification.
 - Inventory initial PC hardware interfaces.
 - Compare host-OS device access APIs.
 - Research USB, HID, serial, Bluetooth and network-device adapters.
 - Evaluate microcontroller and embedded nodes.
-- Design hardware-in-the-loop testing.
+- Design simulation and hardware-in-the-loop testing.
 - Compare Linux distribution integration, microkernel options and custom-kernel costs.
 - Define secure boot, update, recovery and rollback requirements.
 
