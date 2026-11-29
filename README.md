@@ -23,6 +23,11 @@ No Helios implementation has started. No subsystem, operating system, cognitive 
 7. **[docs/architecture/NEURAL_PERCEPTION_BOUNDARY.md](docs/architecture/NEURAL_PERCEPTION_BOUNDARY.md)** — NPB isolation and observation contract.
 8. **[schemas/perception-observation.schema.json](schemas/perception-observation.schema.json)** — machine-readable observation schema.
 9. **[docs/PHASE_A_FOUNDATION.md](docs/PHASE_A_FOUNDATION.md)** — bounded Phase A plan.
+10. **[docs/DEVELOPMENT_LIFECYCLE.md](docs/DEVELOPMENT_LIFECYCLE.md)** — requirements, specification, implementation and conflict-resolution lifecycle.
+11. **[docs/BRANCHING_AND_RELEASE.md](docs/BRANCHING_AND_RELEASE.md)** — stable-main branching, PR gates and local release policy.
+12. **[docs/TESTING_AND_VALIDATION.md](docs/TESTING_AND_VALIDATION.md)** — layered testing and evidence requirements.
+13. **[docs/LOCAL_DEPLOYMENT.md](docs/LOCAL_DEPLOYMENT.md)** — future local installation, update, recovery and operations.
+14. **[docs/architecture/OBSERVATION_SEMANTIC_VALIDATION.md](docs/architecture/OBSERVATION_SEMANTIC_VALIDATION.md)** — cross-field and semantic checks beyond JSON Schema.
 
 ## Repository validation
 
