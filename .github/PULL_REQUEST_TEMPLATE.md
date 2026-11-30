@@ -21,9 +21,9 @@ Closes #
 
 **Commands or checks actually run:**
 
-~~~text
+```text
 <!-- List exact commands and their results. Write "not run" where applicable. -->
-~~~
+```
 
 **Sources and assumptions:**
 
@@ -40,6 +40,20 @@ Closes #
 - [ ] All blocking review findings are resolved and required CI checks passed on this exact PR head SHA.
 - [ ] Compatibility, rollback and local deployment impact were assessed.
 - [ ] Security, privacy, failure behavior, and limitations were considered.
+
+## AI assistance disclosure
+
+- [ ] No generative AI or coding agent was used.
+- [ ] AI assistance was used; I identified tools/models, versions where practical, and assisted parts below.
+
+**Tools/models and assistance scope:**
+
+**Human review and independent validation performed:**
+
+- [ ] I understand and can explain every submitted change.
+- [ ] I checked source provenance and licence compatibility.
+- [ ] I checked for secrets, credentials and personal data.
+- [ ] I documented limitations and unverified claims.
 
 ## Review checklist
 
