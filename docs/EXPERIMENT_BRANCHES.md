@@ -1,15 +1,15 @@
 # Experimental Branch Register
 
-The branches below were initially created from the merged stable `main` baseline and fast-forwarded to `f8da79fc47940dcda954b810aa32548e28fa7348` before their experiment plans were committed. They are isolated research/spike workspaces. Branch creation does not imply implementation, validation or approval.
+The original experiment branches were created from the merged stable `main` baseline and fast-forwarded to `f8da79fc47940dcda954b810aa32548e28fa7348` before their experiment plans were committed. Branch creation does not imply implementation, validation or approval. The first-domain research branch has completed its initial research milestone and was merged through PR #120 on 2026-12-05; its source branch was automatically deleted. Five spike branches remain active. Verify live refs before starting work.
 
-| Branch | Question | Deliverable | Merge policy |
+| Branch | Question | Deliverable | Current status | Merge policy |
 |---|---|---|---|
-| `research/first-domain-and-acceptance-fixtures` | Which bounded first domain gives Helios testable value? | Use-case comparison, domain choice proposal and gold acceptance fixtures | Merge research report/fixtures only after review |
-| `spike/rust-core-feasibility` | Is Rust suitable for the initial symbolic core on the target host? | Minimal compile/run experiment, dependency/platform report and measured resource profile | Prototype code is disposable; merge selected implementation only through a later feature PR |
-| `spike/datalog-engine-comparison` | Which one rule engine best satisfies Phase A semantics? | Same-fixture comparison of Soufflé and one Rust-native candidate | Merge benchmark report and ADR; do not merge both engines |
-| `spike/storage-and-provenance` | Which local persistence approach supports provenance, transactions and migration? | SQLite/alternative comparison, crash/migration/backup test report and schema proposal | Merge evidence and selected design, not unreviewed database code |
-| `spike/ephemeral-memory-lifecycle` | Can task memory reliably expire and remain absent after restart without opt-in? | State model, lifecycle prototype, crash-cleanup and deletion test report | Merge lifecycle contract/tests after review |
-| `spike/npb-sandbox-feasibility` | Can a separate perception process be isolated from cognition and privileged resources? | Dummy-process sandbox experiment and negative-access evidence; no model required | Optional; never block Phase A and never merge model artifacts without separate admission |
+| `research/first-domain-and-acceptance-fixtures` (completed; source branch deleted) | Which bounded first domain gives Helios testable value? | Merged to `main` under `experiments/first-domain/`: comparison report and synthetic dependency fixture | PR #120 merged as research only; domain/fixture semantics remain an unapproved proposal | No implementation or normative requirement was merged |
+| `spike/rust-core-feasibility` | Is Rust suitable for the initial symbolic core on the target host? | Minimal compile/run experiment, dependency/platform report and measured resource profile | Active; not started | Prototype code is disposable; merge selected implementation only through a later feature PR |
+| `spike/datalog-engine-comparison` | Which one rule engine best satisfies Phase A semantics? | Same-fixture comparison of Soufflé and one Rust-native candidate | Active; source pre-screen complete, prototypes/benchmarks not started | Merge benchmark report and ADR; do not merge both engines |
+| `spike/storage-and-provenance` | Which local persistence approach supports provenance, transactions and migration? | SQLite/alternative comparison, crash/migration/backup test report and schema proposal | Active; not started | Merge evidence and selected design, not unreviewed database code |
+| `spike/ephemeral-memory-lifecycle` | Can task memory reliably expire and remain absent after restart without opt-in? | State model, lifecycle prototype, crash-cleanup and deletion test report | Active; not started | Merge lifecycle contract/tests after review |
+| `spike/npb-sandbox-feasibility` | Can a separate perception process be isolated from cognition and privileged resources? | Dummy-process sandbox experiment and negative-access evidence; no model required | Active; not started | Optional; never block Phase A and never merge model artifacts without separate admission |
 
 ## Shared experiment protocol
 
@@ -31,8 +31,8 @@ Do not start overlapping experiments with incompatible fixtures. The first-domai
 
 ## Ordering
 
-1. First-domain and acceptance fixtures.
-2. Rust core, Datalog engine and storage/provenance spikes using the same fixtures.
+1. First-domain research completed; the recommended domain and fixture semantics still require explicit owner approval.
+2. After approval, Rust core, Datalog engine and storage/provenance spikes should use the same accepted fixtures.
 3. Ephemeral-memory lifecycle spike.
 4. Optional NPB sandbox spike in isolation.
 
