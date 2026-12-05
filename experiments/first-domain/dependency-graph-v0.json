@@ -1,0 +1,276 @@
+{
+  "fixture_id": "helios.phase-a.software-dependency-graph",
+  "fixture_version": "0.1.0",
+  "status": "experimental_non_normative",
+  "scope": {
+    "kind": "single_task",
+    "snapshot_id": "synthetic-snapshot-1",
+    "description": "Synthetic structured software-project dependency facts; no real repository data."
+  },
+  "entities": [
+    {
+      "entity_id": "project-app",
+      "entity_type": "software_project"
+    },
+    {
+      "entity_id": "module-auth",
+      "entity_type": "software_component"
+    },
+    {
+      "entity_id": "module-common",
+      "entity_type": "software_component"
+    },
+    {
+      "entity_id": "module-codec",
+      "entity_type": "software_component"
+    },
+    {
+      "entity_id": "module-legacy",
+      "entity_type": "software_component"
+    },
+    {
+      "entity_id": "module-observability",
+      "entity_type": "software_component"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "source-app-manifest",
+      "source_kind": "synthetic_fixture",
+      "source_revision": "snapshot-1"
+    },
+    {
+      "source_id": "source-auth-manifest",
+      "source_kind": "synthetic_fixture",
+      "source_revision": "snapshot-1"
+    },
+    {
+      "source_id": "source-common-manifest",
+      "source_kind": "synthetic_fixture",
+      "source_revision": "snapshot-1"
+    },
+    {
+      "source_id": "source-review-a",
+      "source_kind": "synthetic_fixture",
+      "source_revision": "snapshot-1"
+    },
+    {
+      "source_id": "source-review-b",
+      "source_kind": "synthetic_fixture",
+      "source_revision": "snapshot-1"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-001",
+      "subject_id": "project-app",
+      "predicate": "direct_dependency",
+      "object_id": "module-auth",
+      "polarity": "supports",
+      "source_id": "source-app-manifest"
+    },
+    {
+      "claim_id": "claim-002",
+      "subject_id": "module-auth",
+      "predicate": "direct_dependency",
+      "object_id": "module-common",
+      "polarity": "supports",
+      "source_id": "source-auth-manifest"
+    },
+    {
+      "claim_id": "claim-003",
+      "subject_id": "module-common",
+      "predicate": "direct_dependency",
+      "object_id": "module-codec",
+      "polarity": "supports",
+      "source_id": "source-common-manifest"
+    },
+    {
+      "claim_id": "claim-004",
+      "subject_id": "project-app",
+      "predicate": "direct_dependency",
+      "object_id": "module-legacy",
+      "polarity": "supports",
+      "source_id": "source-review-a"
+    },
+    {
+      "claim_id": "claim-005",
+      "subject_id": "project-app",
+      "predicate": "direct_dependency",
+      "object_id": "module-legacy",
+      "polarity": "refutes",
+      "source_id": "source-review-b"
+    }
+  ],
+  "rule_contract": {
+    "rule_id": "RULE-DEP-TRANSITIVE-001",
+    "relation": "positive_dependency_reachability",
+    "informal_rule": "A reaches C when an active supporting direct-dependency claim establishes A to B and another active supporting direct-dependency claim establishes B to C; recurse to a fixed point.",
+    "recursion": "bounded_by_fixture_and_runtime_resource_budget",
+    "evidence": "Each derived path retains the ordered explicit claim IDs used by that path.",
+    "exclusions": [
+      "No negation-as-failure.",
+      "No negative-evidence propagation through transitive closure.",
+      "No source precedence or confidence ranking.",
+      "No reflexive reachability."
+    ]
+  },
+  "queries": [
+    {
+      "query_id": "Q-APP-REACHABLE",
+      "subject_id": "project-app",
+      "predicate": "positive_dependency_reachability"
+    },
+    {
+      "query_id": "Q-LEGACY-EPISTEMIC-STATE",
+      "subject_id": "project-app",
+      "predicate": "direct_dependency",
+      "object_id": "module-legacy"
+    },
+    {
+      "query_id": "Q-OBSERVABILITY-EPISTEMIC-STATE",
+      "subject_id": "project-app",
+      "predicate": "direct_dependency",
+      "object_id": "module-observability"
+    }
+  ],
+  "expected": {
+    "positive_reachability": [
+      {
+        "subject_id": "project-app",
+        "object_id": "module-auth",
+        "premise_claim_ids": [
+          "claim-001"
+        ]
+      },
+      {
+        "subject_id": "project-app",
+        "object_id": "module-common",
+        "premise_claim_ids": [
+          "claim-001",
+          "claim-002"
+        ]
+      },
+      {
+        "subject_id": "project-app",
+        "object_id": "module-codec",
+        "premise_claim_ids": [
+          "claim-001",
+          "claim-002",
+          "claim-003"
+        ]
+      },
+      {
+        "subject_id": "project-app",
+        "object_id": "module-legacy",
+        "premise_claim_ids": [
+          "claim-004"
+        ]
+      },
+      {
+        "subject_id": "module-auth",
+        "object_id": "module-common",
+        "premise_claim_ids": [
+          "claim-002"
+        ]
+      },
+      {
+        "subject_id": "module-auth",
+        "object_id": "module-codec",
+        "premise_claim_ids": [
+          "claim-002",
+          "claim-003"
+        ]
+      },
+      {
+        "subject_id": "module-common",
+        "object_id": "module-codec",
+        "premise_claim_ids": [
+          "claim-003"
+        ]
+      }
+    ],
+    "epistemic_states": [
+      {
+        "subject_id": "project-app",
+        "predicate": "direct_dependency",
+        "object_id": "module-legacy",
+        "positive_support_claim_ids": [
+          "claim-004"
+        ],
+        "negative_support_claim_ids": [
+          "claim-005"
+        ],
+        "state": "both"
+      },
+      {
+        "subject_id": "project-app",
+        "predicate": "direct_dependency",
+        "object_id": "module-observability",
+        "positive_support_claim_ids": [],
+        "negative_support_claim_ids": [],
+        "state": "neither"
+      }
+    ],
+    "retraction_scenario": {
+      "retract_claim_ids": [
+        "claim-002"
+      ],
+      "expected_positive_reachability": [
+        {
+          "subject_id": "project-app",
+          "object_id": "module-auth",
+          "premise_claim_ids": [
+            "claim-001"
+          ]
+        },
+        {
+          "subject_id": "project-app",
+          "object_id": "module-legacy",
+          "premise_claim_ids": [
+            "claim-004"
+          ]
+        },
+        {
+          "subject_id": "module-common",
+          "object_id": "module-codec",
+          "premise_claim_ids": [
+            "claim-003"
+          ]
+        }
+      ],
+      "expected_invalidated_results": [
+        {
+          "subject_id": "project-app",
+          "object_id": "module-common"
+        },
+        {
+          "subject_id": "project-app",
+          "object_id": "module-codec"
+        },
+        {
+          "subject_id": "module-auth",
+          "object_id": "module-common"
+        },
+        {
+          "subject_id": "module-auth",
+          "object_id": "module-codec"
+        }
+      ],
+      "legacy_epistemic_state_remains": "both"
+    }
+  },
+  "determinism_cases": [
+    "Replay unchanged input 100 times and compare canonical outputs and traces byte-for-byte.",
+    "Shuffle entity, source and claim input order and compare canonical outputs and traces.",
+    "Ingest an exact duplicate claim identity and payload; proposed behavior is idempotent.",
+    "Attempt to reuse a claim identity with a different payload; proposed behavior is rejection."
+  ],
+  "limitations": [
+    "This is a research fixture, not a normative schema or accepted data contract.",
+    "Claim identity, timestamps, temporal validity and source authority require separate contract work.",
+    "A-006 stress/resource behavior needs a separate generated fixture.",
+    "A-007 and A-008 require task-lifecycle tests and restart evidence beyond this static file.",
+    "The fixture does not define general paraconsistent rule semantics."
+  ]
+}
