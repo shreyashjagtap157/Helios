@@ -39,6 +39,15 @@ The following five criteria use a qualitative 1–5 scale. Scores are design est
 | Structured task/project planning | 4 | 3 | 2 | 4 | 3 | **3.20 / 5** |
 | Open-ended bounded engineering knowledge | 2 | 4 | 2 | 3 | 3 | **2.80 / 5** |
 
+### Representative tasks considered
+
+| Candidate | Representative tasks (3–5) |
+|---|---|
+| Structured software-project dependency knowledge | (1) List all direct and transitive dependencies of a project. (2) Return the explicit claim path supporting a dependency. (3) Preserve opposing source assertions for the same edge. (4) Keep a superseded snapshot queryable without counting it as current evidence. (5) Retract one dependency premise and invalidate dependent paths. |
+| Read-only device inventory and capability facts | (1) Report typed CPU, memory, architecture and OS facts with source IDs. (2) Derive one bounded capability from explicit prerequisite facts. (3) Retain conflicting firmware/OS observations. (4) Distinguish absent driver evidence from a known unsupported capability. (5) Keep an older inventory snapshot available for historical comparison. |
+| Structured task/project planning | (1) Determine whether a task's explicit prerequisites are satisfied. (2) Distinguish blocked tasks from tasks with unknown prerequisites. (3) Preserve conflicting completion claims from separate sources. (4) Recompute readiness after a prerequisite claim is retracted. (5) Detect a dependency cycle. The final item and any scheduling/ordering behavior risk crossing the Phase A boundary. |
+| Open-ended bounded engineering knowledge | (1) Evaluate compatibility against a finite set of typed constraints. (2) Show which explicit rules support a compatibility result. (3) Retain conflicting component specifications. (4) Treat missing operating conditions or ratings as unknown. (5) Preserve superseded source revisions. Independent real-world oracles and safety applicability are harder to establish. |
+
 ### Evidence and trade-offs
 
 **Structured software-project dependency knowledge** is the strongest first candidate. A finite dependency graph has an independently computable transitive-closure oracle. Each edge can carry explicit source and revision provenance. Conflicting assertions can be retained as separate support/refutation evidence. Retracting one premise provides a clear test that dependent derivations are invalidated. Its scope can remain a single recursive relation and a structured query path.
@@ -95,7 +104,9 @@ The retraction scenario removes one intermediate support claim. Its downstream r
 
 The negative evidence for the contradictory direct edge is deliberately not propagated through transitive closure in this v0 fixture. A general rule for propagating negative evidence through arbitrary recursive relations is an open semantic design problem and must not be inferred from this experiment.
 
-The fixture also does not decide source-authority ranking, wall-clock temporal validity, confidence scoring, probabilistic semantics, durable storage or cryptographic provenance. Those require separate normative contracts.
+Stale evidence is represented using a superseded snapshot rather than an implicit timestamp threshold. The old claim remains queryable in its original snapshot, but it does not count as current support in the current snapshot. This is a proposed fixture behavior only; it does not settle production temporal-validity or source-precedence semantics.
+
+The fixture also does not decide source-authority ranking, wall-clock expiry/freshness thresholds, confidence scoring, probabilistic semantics, durable storage or cryptographic provenance. Snapshot supersession is explicit input metadata, not a clock-derived rule. Those broader behaviors require separate normative contracts.
 
 ## 6. Phase A acceptance mapping
 
