@@ -96,7 +96,7 @@ Structured fact entry and fixture replay are sufficient to test the Phase A core
 
 ## 5. Fixture semantics and limits
 
-The fixture at `dependency-graph-v0.json` defines a small directed graph. Its positive reachability results are the graph's independently calculable paths of length one or more. Each result identifies the explicit claim IDs that form its path.
+The fixture at `dependency-graph-v0.json` defines a small directed graph. Its positive reachability results are the graph's independently calculable paths of length one or more. Each result identifies the explicit claim IDs that form its path. The active positive dependency graph must pass a deterministic directed-acyclic-graph (DAG) admission check before recursive closure; cycle or self-edge snapshots are rejected with no reachability results.
 
 One direct-dependency proposition has both a supporting and a refuting claim. The fixture expects these evidence channels to coexist and the proposition to be reported as **both**. A separate unasserted proposition is **neither**. The fixture does not use closed-world negation and does not infer refutation from missing data.
 
@@ -105,6 +105,8 @@ The retraction scenario removes one intermediate support claim. Its downstream r
 The negative evidence for the contradictory direct edge is deliberately not propagated through transitive closure in this v0 fixture. A general rule for propagating negative evidence through arbitrary recursive relations is an open semantic design problem and must not be inferred from this experiment.
 
 Stale evidence is represented using a superseded snapshot rather than an implicit timestamp threshold. The old claim remains queryable in its original snapshot, but it does not count as current support in the current snapshot. This is a proposed fixture behavior only; it does not settle production temporal-validity or source-precedence semantics.
+
+The fixture's DAG constraint is specific to this software-dependency demonstration and must not be elevated into a global Helios knowledge-graph rule. A negative case adds a cycle and expects admission rejection before inference.
 
 The fixture also does not decide source-authority ranking, wall-clock expiry/freshness thresholds, confidence scoring, probabilistic semantics, durable storage or cryptographic provenance. Snapshot supersession is explicit input metadata, not a clock-derived rule. Those broader behaviors require separate normative contracts.
 
