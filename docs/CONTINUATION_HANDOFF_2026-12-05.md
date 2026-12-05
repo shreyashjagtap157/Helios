@@ -138,13 +138,13 @@ Outstanding research work:
 - A-007/A-008 need real task-lifecycle and restart tests.
 - A-010 needs broader invalid-input and semantic-validation cases.
 
-### PR #121 — continuation handoff (open)
+### PR #121 — continuation handoff
 
 [PR #121: docs: add continuation handoff for December 5 research](https://github.com/shreyashjagtap157/Helios/pull/121)
 
-- Documentation-only PR containing this handoff.
-- Branch: `docs/continuation-handoff-2026-12-05`; check its latest head and hosted validation before merge.
-- It changes no normative requirements, approved decisions or implementation state.
+- This handoff, status refresh, experiment-register correction and changelog entry were submitted together through PR #121.
+- This PR reference is historical context, not a live status assertion. Re-fetch the PR and `main` refs before continuing.
+- The changes are documentation-only; they do not alter normative requirements, approved decisions or implementation state.
 
 ### PR #118 — contributor readiness
 
