@@ -140,13 +140,14 @@
     "rule_id": "RULE-DEP-TRANSITIVE-001",
     "relation": "positive_dependency_reachability",
     "informal_rule": "A reaches C when an active supporting direct-dependency claim establishes A to B and another active supporting direct-dependency claim establishes B to C; recurse to a fixed point.",
-    "recursion": "bounded_by_fixture_and_runtime_resource_budget",
+    "recursion": "bounded_by_fixture_and_runtime_resource_budget; only after graph admission confirms an acyclic active-positive graph",
     "evidence": "Each derived path retains the ordered explicit claim IDs used by that path.",
     "exclusions": [
       "No negation-as-failure.",
       "No negative-evidence propagation through transitive closure.",
       "No source precedence or confidence ranking.",
-      "No reflexive reachability."
+      "No reflexive reachability.",
+      "Input positive dependency relation must be a DAG; cycle/self-edge snapshots are rejected before inference."
     ]
   },
   "queries": [
@@ -329,6 +330,32 @@
     "A-006 stress/resource behavior needs a separate generated fixture.",
     "A-007 and A-008 require task-lifecycle tests and restart evidence beyond this static file.",
     "The fixture does not define general paraconsistent rule semantics.",
-    "Superseded-snapshot handling is a fixture-level historical/current distinction, not a wall-clock freshness or source-authority policy."
+    "Superseded-snapshot handling is a fixture-level historical/current distinction, not a wall-clock freshness or source-authority policy.",
+    "The DAG invariant is a domain-specific synthetic-fixture admission rule. Broader knowledge graphs may allow cycles and require different relation semantics; do not generalize this constraint globally."
+  ],
+  "graph_admission": {
+    "invariant_id": "INV-DEP-DAG-001",
+    "requirement": "The active supporting direct_dependency relation for each snapshot must be acyclic and contain no self-edge before positive reachability rules run.",
+    "on_violation": "Reject the entire snapshot with INVALID_GRAPH_CYCLE; emit no reachability conclusions from that snapshot.",
+    "algorithm_requirement": "Cycle detection must be deterministic and bounded by explicit entity/edge limits. The validator must distinguish graph-admission failure from an unknown proposition.",
+    "note": "The fixture's contradictory refutation claims do not create positive graph edges. Historical snapshots are validated independently."
+  },
+  "negative_cases": [
+    {
+      "case_id": "N-CYCLE-001",
+      "modification": "Add an active supporting direct_dependency claim module-codec -> project-app to the current snapshot.",
+      "expected_admission": "rejected",
+      "expected_error": "INVALID_GRAPH_CYCLE",
+      "expected_reachability": [],
+      "rationale": "The added edge closes project-app -> module-auth -> module-common -> module-codec -> project-app. No recursive rule evaluation is allowed for the rejected snapshot."
+    },
+    {
+      "case_id": "N-SELF-001",
+      "modification": "Add an active supporting direct_dependency claim module-auth -> module-auth to the current snapshot.",
+      "expected_admission": "rejected",
+      "expected_error": "INVALID_GRAPH_CYCLE",
+      "expected_reachability": [],
+      "rationale": "A self-edge is a cycle of length one."
+    }
   ]
 }
