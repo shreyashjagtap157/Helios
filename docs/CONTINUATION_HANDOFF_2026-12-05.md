@@ -121,7 +121,7 @@ Merged files:
 
 - `experiments/first-domain/DOMAIN_SELECTION_RESEARCH.md` — qualitative comparison of four candidate domains, weighted criteria, representative tasks, rationale and limitations.
 - `experiments/first-domain/dependency-graph-v0.json` — synthetic dependency graph with positive reachability, provenance, both/neither states, superseded historical snapshot, retraction and cycle/self-edge rejection cases.
-- `experiments/first-domain/EXPERIMENT.md` — experiment protocol and research state.
+- Root `EXPERIMENT.md` — first-domain experiment protocol and research state, updated with the merged research deliverables.
 
 **Proposal, not approved decision:** structured software-project dependency knowledge is recommended as the first domain. Its score is a qualitative estimate, not a benchmark. The owner must still approve/reject the domain and its semantics explicitly.
 
