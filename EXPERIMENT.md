@@ -1,43 +1,48 @@
-# Experiment: Select the First Helios Domain and Acceptance Fixtures
+# Spike: Datalog Engine Comparison
 
-**Type:** Research  
-**Status:** Candidate comparison and synthetic fixture drafted; recommendation proposed; cycle-admission review finding addressed; owner approval pending.  
-**Base:** Current stable `main`.  
-**Owner decision required:** Domain selection after evidence review.
+**Type:** Comparative reasoning-engine experiment  
+**Status:** Official-source pre-screen complete; head-to-head prototype and benchmark not started. No engine is selected.
+
+See `PRELIMINARY_RESEARCH.md` for the dated source pre-screen, candidate comparison, open questions and detailed measurement protocol. The current comparison pair is Soufflé 2.5 vs Ascent 0.8.1; the proposed fixture is not approved yet.
 
 ## Question
 
-Which bounded personal-use domain can demonstrate explicit knowledge acquisition, provenance, deterministic symbolic inference, contradiction handling and uncertainty without requiring broad natural-language understanding or neural cognition?
+Which single bounded rule-evaluation engine best supports Phase A's typed facts, deterministic results, derivation provenance, contradiction representation and resource limits?
 
-## Candidate domains to compare
+## Candidates
 
-- Personal technical/project knowledge and dependency facts.
-- Local device inventory and capability reasoning (read-only at first).
-- Structured task/project planning.
-- A bounded engineering knowledge domain with verifiable rules.
+- Soufflé Datalog.
+- Ascent 0.8.1 as the provisional Rust-native comparison candidate, subject to current source/license/feature review. This is not an adoption decision.
 
-Do not assume one is selected. Score each against data availability, test-oracle quality, representational complexity, safety, user value, privacy and implementation effort.
+Do not compare an unbounded list. Select a candidate only after checking current maintenance, platform support, license and API.
 
-## Method
+## Shared fixture
 
-1. Define 3–5 representative tasks per candidate.
-2. Create explicit input facts, provenance, expected derived results and negative cases.
-3. Include conflicting, stale, missing and retracted evidence.
-4. Define what Helios must abstain from or ask.
-5. Score each candidate using documented criteria and explain trade-offs.
-6. Select one domain and freeze a versioned golden fixture set.
-7. Map fixtures to HEL-KNO, HEL-SYM, HEL-COG and HEL-EVD requirements.
+Use the approved first-domain fixture. The fixture must include:
+- base facts with source IDs;
+- at least one recursive relation if supported;
+- rule-derived facts;
+- opposing evidence;
+- duplicate input facts;
+- premise retraction/dependent conclusion invalidation;
+- invalid and unsupported rules;
+- timeout/resource budget case.
+
+## Evaluation
+
+- Semantic fit and supported fragment.
+- Stratification/negation and recursion behavior.
+- Deterministic result ordering and replay.
+- Provenance/derivation trace availability.
+- Incremental update and retraction support.
+- Runtime, memory and scaling.
+- Embedding/API/FFI cost.
+- Build, packaging, offline use and license.
 
 ## Deliverables
 
-- Domain comparison report: `experiments/first-domain/DOMAIN_SELECTION_RESEARCH.md`.
-- Proposed first-domain recommendation (owner approval required).
-- Experimental synthetic fixture: `experiments/first-domain/dependency-graph-v0.json`.
-- Expected derivation traces, contradiction, neither/unknown, stale snapshot, retraction and invalid-cycle rejection cases.
-- Phase A acceptance mapping and explicit fixture limitations.
-
-The proposed domain is structured software-project dependency knowledge. It remains a recommendation, not an approved project decision. The fixture is research-only and does not define a normative data contract.
+Same-fixture benchmark harness, source/version/feature manifests, result tables, limitations and one ADR recommendation.
 
 ## Exit criteria
 
-A bounded domain is approved; every fixture has an independently checkable expected result; the fixture set covers provenance, contradiction, retraction, uncertainty and deterministic replay. No production runtime code is merged from this research branch.
+One candidate is selected or both are rejected/deferred with evidence. The supported Phase A architecture contains one inference path only. Do not merge both engines or experimental adapters into the product.
