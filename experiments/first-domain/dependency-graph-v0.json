@@ -5,7 +5,18 @@
   "scope": {
     "kind": "single_task",
     "snapshot_id": "synthetic-snapshot-1",
-    "description": "Synthetic structured software-project dependency facts; no real repository data."
+    "description": "Synthetic structured software-project dependency facts; no real repository data.",
+    "snapshots": [
+      {
+        "snapshot_id": "synthetic-snapshot-0",
+        "state": "superseded",
+        "superseded_by": "synthetic-snapshot-1"
+      },
+      {
+        "snapshot_id": "synthetic-snapshot-1",
+        "state": "current"
+      }
+    ]
   },
   "entities": [
     {
@@ -31,33 +42,48 @@
     {
       "entity_id": "module-observability",
       "entity_type": "software_component"
+    },
+    {
+      "entity_id": "module-telemetry",
+      "entity_type": "software_component"
     }
   ],
   "sources": [
     {
       "source_id": "source-app-manifest",
       "source_kind": "synthetic_fixture",
-      "source_revision": "snapshot-1"
+      "source_revision": "snapshot-1",
+      "snapshot_id": "synthetic-snapshot-1"
     },
     {
       "source_id": "source-auth-manifest",
       "source_kind": "synthetic_fixture",
-      "source_revision": "snapshot-1"
+      "source_revision": "snapshot-1",
+      "snapshot_id": "synthetic-snapshot-1"
     },
     {
       "source_id": "source-common-manifest",
       "source_kind": "synthetic_fixture",
-      "source_revision": "snapshot-1"
+      "source_revision": "snapshot-1",
+      "snapshot_id": "synthetic-snapshot-1"
     },
     {
       "source_id": "source-review-a",
       "source_kind": "synthetic_fixture",
-      "source_revision": "snapshot-1"
+      "source_revision": "snapshot-1",
+      "snapshot_id": "synthetic-snapshot-1"
     },
     {
       "source_id": "source-review-b",
       "source_kind": "synthetic_fixture",
-      "source_revision": "snapshot-1"
+      "source_revision": "snapshot-1",
+      "snapshot_id": "synthetic-snapshot-1"
+    },
+    {
+      "source_id": "source-historical-manifest",
+      "source_kind": "synthetic_fixture",
+      "source_revision": "snapshot-0",
+      "snapshot_id": "synthetic-snapshot-0"
     }
   ],
   "claims": [
@@ -100,6 +126,14 @@
       "object_id": "module-legacy",
       "polarity": "refutes",
       "source_id": "source-review-b"
+    },
+    {
+      "claim_id": "claim-006",
+      "subject_id": "project-app",
+      "predicate": "direct_dependency",
+      "object_id": "module-telemetry",
+      "polarity": "supports",
+      "source_id": "source-historical-manifest"
     }
   ],
   "rule_contract": {
@@ -210,6 +244,15 @@
         "positive_support_claim_ids": [],
         "negative_support_claim_ids": [],
         "state": "neither"
+      },
+      {
+        "subject_id": "project-app",
+        "predicate": "direct_dependency",
+        "object_id": "module-telemetry",
+        "positive_support_claim_ids": [],
+        "negative_support_claim_ids": [],
+        "state": "neither",
+        "note": "The only supporting claim belongs to superseded snapshot-0 and is not active in the current snapshot."
       }
     ],
     "retraction_scenario": {
@@ -258,6 +301,20 @@
         }
       ],
       "legacy_epistemic_state_remains": "both"
+    },
+    "historical_evidence": {
+      "snapshot_id": "synthetic-snapshot-0",
+      "proposition": {
+        "subject_id": "project-app",
+        "predicate": "direct_dependency",
+        "object_id": "module-telemetry"
+      },
+      "positive_support_claim_ids": [
+        "claim-006"
+      ],
+      "negative_support_claim_ids": [],
+      "state": "true_only",
+      "note": "Historical evidence remains queryable in its original snapshot; it is not silently deleted."
     }
   },
   "determinism_cases": [
@@ -271,6 +328,7 @@
     "Claim identity, timestamps, temporal validity and source authority require separate contract work.",
     "A-006 stress/resource behavior needs a separate generated fixture.",
     "A-007 and A-008 require task-lifecycle tests and restart evidence beyond this static file.",
-    "The fixture does not define general paraconsistent rule semantics."
+    "The fixture does not define general paraconsistent rule semantics.",
+    "Superseded-snapshot handling is a fixture-level historical/current distinction, not a wall-clock freshness or source-authority policy."
   ]
 }
