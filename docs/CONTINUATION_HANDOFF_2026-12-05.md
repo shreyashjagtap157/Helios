@@ -186,7 +186,7 @@ The Datalog spike has a preliminary report at:
 - Branch: `spike/datalog-engine-comparison`.
 - File: `PRELIMINARY_RESEARCH.md`.
 - Experiment protocol: `EXPERIMENT.md`.
-- Branch head: `3c36e4a09534ff680686ad6588bd2203c3cf5460`.
+- Branch head: `a5c5d02874d62aa816ab4ee8205b3470b2e2d832`.
 
 Source pre-screen recommendation: compare exactly:
 
