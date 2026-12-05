@@ -1,43 +1,39 @@
-# Experiment: Select the First Helios Domain and Acceptance Fixtures
+# Spike: Ephemeral Memory Lifecycle
 
-**Type:** Research  
-**Status:** Candidate comparison and synthetic fixture drafted; recommendation proposed; cycle-admission review finding addressed; owner approval pending.  
-**Base:** Current stable `main`.  
-**Owner decision required:** Domain selection after evidence review.
+**Type:** Lifecycle, privacy and crash-recovery experiment  
+**Status:** Not started. Ephemeral-by-default is an approved architectural constraint.
 
 ## Question
 
-Which bounded personal-use domain can demonstrate explicit knowledge acquisition, provenance, deterministic symbolic inference, contradiction handling and uncertainty without requiring broad natural-language understanding or neural cognition?
+Can task-scoped cognitive state be reliably isolated and expired at task/session boundaries, including process crash/restart, without accidental cross-session recall?
 
-## Candidate domains to compare
+## State model to test
 
-- Personal technical/project knowledge and dependency facts.
-- Local device inventory and capability reasoning (read-only at first).
-- Structured task/project planning.
-- A bounded engineering knowledge domain with verifiable rules.
+- Allocate task context with unique task/session identity.
+- Attach owner, scope, creation time, expiry rule and sensitivity.
+- Permit retrieval only within authorized task scope.
+- Explicitly promote selected records only through a scoped persistence grant.
+- Revoke grants and delete promoted records according to policy.
+- Expire temporary records and all derived caches/indexes.
+- Keep security/action audit in a separate store and never implicitly load it into cognitive memory.
 
-Do not assume one is selected. Score each against data availability, test-oracle quality, representational complexity, safety, user value, privacy and implementation effort.
+## Test scenarios
 
-## Method
-
-1. Define 3–5 representative tasks per candidate.
-2. Create explicit input facts, provenance, expected derived results and negative cases.
-3. Include conflicting, stale, missing and retracted evidence.
-4. Define what Helios must abstain from or ask.
-5. Score each candidate using documented criteria and explain trade-offs.
-6. Select one domain and freeze a versioned golden fixture set.
-7. Map fixtures to HEL-KNO, HEL-SYM, HEL-COG and HEL-EVD requirements.
+- Normal task completion.
+- Explicit cancellation.
+- Process crash during active task.
+- Crash during cleanup.
+- Restart without persistence grant.
+- Partial or expired persistence grant.
+- Revocation and deletion.
+- Derived-index/cache cleanup.
+- Clock uncertainty and expiry-boundary behavior.
+- Concurrent tasks attempting cross-scope access.
 
 ## Deliverables
 
-- Domain comparison report: `experiments/first-domain/DOMAIN_SELECTION_RESEARCH.md`.
-- Proposed first-domain recommendation (owner approval required).
-- Experimental synthetic fixture: `experiments/first-domain/dependency-graph-v0.json`.
-- Expected derivation traces, contradiction, neither/unknown, stale snapshot, retraction and invalid-cycle rejection cases.
-- Phase A acceptance mapping and explicit fixture limitations.
-
-The proposed domain is structured software-project dependency knowledge. It remains a recommendation, not an approved project decision. The fixture is research-only and does not define a normative data contract.
+State-machine model, lifecycle prototype, negative-access tests, crash/restart report and refined acceptance criteria.
 
 ## Exit criteria
 
-A bounded domain is approved; every fixture has an independently checkable expected result; the fixture set covers provenance, contradiction, retraction, uncertainty and deterministic replay. No production runtime code is merged from this research branch.
+No task memory is restored across sessions without a valid grant; cleanup is idempotent/recoverable; derived state follows the same retention boundary; audit remains separate. Any limitation is documented and blocks a claim of privacy-complete deletion.
