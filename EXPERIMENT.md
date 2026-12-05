@@ -1,7 +1,7 @@
 # Experiment: Select the First Helios Domain and Acceptance Fixtures
 
 **Type:** Research  
-**Status:** Candidate comparison and synthetic fixture drafted; recommendation proposed; owner approval pending.  
+**Status:** Candidate comparison and synthetic fixture drafted; recommendation proposed; cycle-admission review finding addressed; owner approval pending.  
 **Base:** Current stable `main`.  
 **Owner decision required:** Domain selection after evidence review.
 
@@ -33,7 +33,7 @@ Do not assume one is selected. Score each against data availability, test-oracle
 - Domain comparison report: `experiments/first-domain/DOMAIN_SELECTION_RESEARCH.md`.
 - Proposed first-domain recommendation (owner approval required).
 - Experimental synthetic fixture: `experiments/first-domain/dependency-graph-v0.json`.
-- Expected derivation traces, contradiction, neither/unknown and retraction cases.
+- Expected derivation traces, contradiction, neither/unknown, stale snapshot, retraction and invalid-cycle rejection cases.
 - Phase A acceptance mapping and explicit fixture limitations.
 
 The proposed domain is structured software-project dependency knowledge. It remains a recommendation, not an approved project decision. The fixture is research-only and does not define a normative data contract.
