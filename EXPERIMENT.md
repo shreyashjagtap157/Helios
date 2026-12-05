@@ -1,7 +1,9 @@
 # Spike: Datalog Engine Comparison
 
 **Type:** Comparative reasoning-engine experiment  
-**Status:** Not started. No engine is selected yet.
+**Status:** Official-source pre-screen complete; head-to-head prototype and benchmark not started. No engine is selected.
+
+See `PRELIMINARY_RESEARCH.md` for the dated source pre-screen, candidate comparison, open questions and detailed measurement protocol. The current comparison pair is Soufflé 2.5 vs Ascent 0.8.1; the proposed fixture is not approved yet.
 
 ## Question
 
@@ -10,7 +12,7 @@ Which single bounded rule-evaluation engine best supports Phase A's typed facts,
 ## Candidates
 
 - Soufflé Datalog.
-- One suitable Rust-native or embeddable Datalog/rule engine selected after source and license review.
+- Ascent 0.8.1 as the provisional Rust-native comparison candidate, subject to current source/license/feature review. This is not an adoption decision.
 
 Do not compare an unbounded list. Select a candidate only after checking current maintenance, platform support, license and API.
 
