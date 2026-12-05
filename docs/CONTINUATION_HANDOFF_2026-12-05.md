@@ -3,7 +3,7 @@
 **Prepared:** 2026-12-05  
 **Repository:** https://github.com/shreyashjagtap157/Helios  
 **Stable authority:** `main`  
-**Stable baseline at preparation:** `bad1a1187cd9342473ac09fa3a236c72868a5ed0`  
+**Stable baseline at preparation:** `6f3585f86012e4037cc531a733851b696de7980a`  
 **Purpose:** Resume work in a later ChatGPT conversation without relying on conversational memory or treating proposals as approved design.
 
 > This document is a handoff snapshot. Before acting on any branch, PR or CI state, re-read GitHub because remote state can change after this handoff was prepared.
@@ -81,24 +81,24 @@ Do not silently approve the research proposal in PR #120 by changing a status do
 
 ### Current stable branch
 
-- `main`: `bad1a1187cd9342473ac09fa3a236c72868a5ed0`
+- `main`: `6f3585f86012e4037cc531a733851b696de7980a`
 - Protected: yes, according to the branch listing.
-- Latest observed main repository-validation run: [46380195472](https://github.com/shreyashjagtap157/Helios/actions/runs/46380195472), completed successfully on the above SHA.
+- PR #120 was merged as `6f3585f86012e4037cc531a733851b696de7980a`; it adds only non-normative domain research and a synthetic fixture.
+- Post-merge repository-validation runs [47522290589](https://github.com/shreyashjagtap157/Helios/actions/runs/47522290589) and [47522343771](https://github.com/shreyashjagtap157/Helios/actions/runs/47522343771) both completed successfully on this SHA.
 - The workflow is a documentation/repository validator only. It does not exercise a Helios runtime.
 
 ### Experiment branches
 
-All six branches were safely advanced to the stable baseline using merge commits that preserved the original experiment commits. No force-push was used. The following heads were verified on 2026-12-05:
+All six original experiment branches were safely advanced to the prior stable baseline using merge commits preserving their original experiment commits. The first-domain research branch was then merged through PR #120 and GitHub automatically deleted that source branch. The remaining five spike branches and `dev` were safely advanced to the new stable baseline using non-forced merge/fast-forward updates. No force-push was used. The following heads were verified after PR #120 merged:
 
 | Branch | Verified head | State vs `main` |
 |---|---|---|
-| `research/first-domain-and-acceptance-fixtures` | `b786c567dcd76a17db962e66fa1aee235b7bd820` | Ahead 10, behind 0 |
-| `spike/rust-core-feasibility` | `0bf5e9421ea4897f4616912203a6872ad1074522` | Ahead 2, behind 0 |
-| `spike/datalog-engine-comparison` | `3c36e4a09534ff680686ad6588bd2203c3cf5460` | Ahead 4, behind 0 |
-| `spike/storage-and-provenance` | `3b3e7898bcc18076cd94715c78475b522d3f60a0` | Ahead 2, behind 0 |
-| `spike/ephemeral-memory-lifecycle` | `163c41a5e00a5d7c2aae2a706dc04aad61e19233` | Ahead 2, behind 0 |
-| `spike/npb-sandbox-feasibility` | `37e0159407ff471208f82f4194479308f833c625` | Ahead 2, behind 0 |
-| `dev` | `bad1a1187cd9342473ac09fa3a236c72868a5ed0` | Identical |
+| `spike/rust-core-feasibility` | `c38894627cbcfbe37c3a24785bdfe75375b499cc` | Ahead 2, behind 0 |
+| `spike/datalog-engine-comparison` | `a5c5d02874d62aa816ab4ee8205b3470b2e2d832` | Ahead 4, behind 0 |
+| `spike/storage-and-provenance` | `c57573bd83ffa860ce4d645578b28dcff3859ed6` | Ahead 2, behind 0 |
+| `spike/ephemeral-memory-lifecycle` | `24e52635b0a2529e6116cae029ccc02bd47981af` | Ahead 2, behind 0 |
+| `spike/npb-sandbox-feasibility` | `75fdfe53b5264662b7e4ccabab4425337442f85f` | Ahead 2, behind 0 |
+| `dev` | `6f3585f86012e4037cc531a733851b696de7980a` | Identical |
 
 The experiment branches are planning/research areas. Their existence is not evidence of implementation. Before adding new work, verify each head again and update from current `main` non-destructively if needed.
 
@@ -106,42 +106,45 @@ The experiment branches are planning/research areas. Their existence is not evid
 
 - `docs/community-contributor-readiness` is the head for draft PR #118. Do not treat it as stable or merge it while it remains a draft.
 
-## 5. Open pull requests
+## 5. Pull requests
 
-### PR #120 — first-domain research
+### PR #120 — first-domain research (merged)
 
 [PR #120: research: propose a bounded Phase A domain and fixture](https://github.com/shreyashjagtap157/Helios/pull/120)
 
-- Base: `main` at `bad1a1187cd9342473ac09fa3a236c72868a5ed0`.
-- Head: `research/first-domain-and-acceptance-fixtures` at `b786c567dcd76a17db962e66fa1aee235b7bd820`.
-- State: open, not merged, ready for review.
-- Latest observed PR validation: [47521954365](https://github.com/shreyashjagtap157/Helios/actions/runs/47521954365), completed successfully; the successful job is `docs`.
-- PR metadata reported mergeable, but `mergeable_state=blocked`. Do not bypass or infer the exact required-check/review configuration. The current integration could not independently confirm the saved branch-protection configuration.
-- Review found one actionable cycle-policy problem. It was fixed in the fixture/report and the associated inline review thread was marked resolved. A reply explains the correction. A follow-up `@codex review` was requested for the latest head; check whether it has completed and inspect any new findings.
-- The original review was against an older commit; its result should not be treated as a final review of the current head.
+- Merged on 2026-12-05 as merge commit `6f3585f86012e4037cc531a733851b696de7980a`.
+- The successful PR validation run was [47521954365](https://github.com/shreyashjagtap157/Helios/actions/runs/47521954365), job `docs`.
+- Codex re-review completed against the final PR head `b786c567...` and reported no findings/unresolved findings. The earlier cycle-policy finding was explicitly addressed and its thread resolved.
+- Merge integrated research evidence only. It did not approve the recommended domain, change normative requirements or authorize runtime implementation.
 
-PR contents:
+Merged files:
 
 - `experiments/first-domain/DOMAIN_SELECTION_RESEARCH.md` — qualitative comparison of four candidate domains, weighted criteria, representative tasks, rationale and limitations.
-- `experiments/first-domain/dependency-graph-v0.json` — synthetic dependency graph with positive reachability, source provenance, contradiction (both), neither/unknown, superseded historical snapshot, retraction, and negative cycle/self-edge cases.
-- `EXPERIMENT.md` — current experiment status and deliverables.
+- `experiments/first-domain/dependency-graph-v0.json` — synthetic dependency graph with positive reachability, provenance, both/neither states, superseded historical snapshot, retraction and cycle/self-edge rejection cases.
+- `experiments/first-domain/EXPERIMENT.md` — experiment protocol and research state.
 
-**Proposal, not approved decision:** structured software-project dependency knowledge is recommended as the first domain, because graph reachability has an independent oracle and naturally exercises provenance, derivation, contradictions, unknowns and retraction. The score is a reasoned qualitative estimate, not a benchmark.
+**Proposal, not approved decision:** structured software-project dependency knowledge is recommended as the first domain. Its score is a qualitative estimate, not a benchmark. The owner must still approve/reject the domain and its semantics explicitly.
 
-The fixture uses a domain-specific DAG admission rule: active positive dependency snapshots must be acyclic and cannot contain self-edges. Cycles/self-edges are rejected with `INVALID_GRAPH_CYCLE` before inference and produce no reachability results. This is specific to the proposed dependency demonstration and must not be generalized as a rule for all Helios knowledge graphs.
+The fixture uses a domain-specific DAG admission rule. Active positive dependency snapshots must be acyclic and cannot contain self-edges. Cycles/self-edges are rejected with `INVALID_GRAPH_CYCLE` before inference and produce no reachability results. This is specific to the proposed dependency demonstration and must not be generalized as a rule for all Helios knowledge graphs.
 
-Other semantic boundaries still require owner review:
+Outstanding research work:
 
 - Negative evidence for a direct edge is not propagated through positive transitive closure in v0.
 - A missing relation is neither/unknown, not refutation.
 - Stale data is represented by explicit superseded/current snapshots, not an implicit wall-clock freshness threshold.
 - The snapshot model does not settle general temporal validity or source-authority ranking.
 - The fixture is not yet a normative schema or an implementation test.
-- A-006 requires a separate generated resource-stress fixture.
-- A-007/A-008 require real task-lifecycle and restart tests.
-- A-010 still requires broader invalid-input and semantic-validation cases.
+- A-006 needs a separate generated resource-stress fixture.
+- A-007/A-008 need real task-lifecycle and restart tests.
+- A-010 needs broader invalid-input and semantic-validation cases.
 
-Do not merge this PR until the latest review is inspected and all repository gates are understood. Even after merge, it should merge only as research evidence; it must not silently approve the domain or alter normative requirements.
+### PR #121 — continuation handoff (open)
+
+[PR #121: docs: add continuation handoff for December 5 research](https://github.com/shreyashjagtap157/Helios/pull/121)
+
+- Documentation-only PR containing this handoff.
+- Branch: `docs/continuation-handoff-2026-12-05`; check its latest head and hosted validation before merge.
+- It changes no normative requirements, approved decisions or implementation state.
 
 ### PR #118 — contributor readiness
 
@@ -200,11 +203,12 @@ Official sources and detailed test protocol are inside `PRELIMINARY_RESEARCH.md`
 
 Verified in this session:
 
-- Current `main` repository validator completed successfully (run 46380195472).
-- PR #120 current head repository validator completed successfully (run 47521954365, job `docs`).
-- The proposed JSON fixture was parsed successfully after its stale-snapshot update; after the subsequent DAG-policy changes, the next session should parse it again and compare every expected result against a tiny independent script/oracle.
-- The cycle-policy review finding was answered and its inline review thread resolved.
-- Branch comparisons confirmed every experiment branch is zero commits behind current `main`; `dev` is identical.
+- Current `main` repository validator completed successfully after PR #120 merge (runs 47522290589 and 47522343771 on `6f3585f...`).
+- PR #120 hosted repository validation passed (run 47521954365, job `docs`).
+- The final fixture parsed successfully and a separate scripted oracle matched all seven positive paths, all three paths after retraction, the both/neither states, current/historical snapshot behavior, and both cycle/self-edge rejection cases.
+- The cycle-policy review finding was answered and its inline thread resolved; fresh Codex review on the final PR head reported no findings/unresolved findings.
+- All remaining experiment branches were synchronized to current `main` with non-forced merges/fast-forward updates; branch comparisons showed zero commits behind. `dev` is identical to `main`.
+- PR #120 is merged as research only; the research proposal remains unapproved by the owner.
 
 Not performed:
 
@@ -220,14 +224,14 @@ A green `docs` workflow validates repository governance, schemas/links/forms and
 
 ## 9. Immediate next actions for the next conversation
 
-1. Re-fetch the PR #120 head, review threads, issue comments, workflow runs and latest `main`. Confirm whether the requested latest Codex review completed and address any new findings.
-2. Inspect the latest PR #120 diff end-to-end. In particular, independently verify:
+1. Re-fetch current `main`, PR #121 and branch refs. Verify the handoff branch is zero commits behind, hosted `docs` validation passed, and no new changes occurred.
+2. Review the merged first-domain research and decide explicitly whether to approve, reject or revise the recommended domain and fixture semantics. PR #120's merge is not owner approval.
+3. Inspect the first-domain fixture end-to-end. In particular, independently verify:
    - all graph edges and expected reachability paths;
    - the path removed by retracting `claim-002`;
    - the `both`, `neither` and superseded-snapshot expectations;
    - DAG/self-edge rejection happens before the recursive rules;
    - fixture source-to-snapshot linkage and stable claim identity assumptions.
-3. Decide whether PR #120 is acceptable as non-normative research evidence. Obtain owner approval of the domain and semantics separately. Do not invent approval from the PR merge.
 4. Verify real required-check names and protection settings through the GitHub UI/owner admin controls. Do not bypass protection if merge is blocked.
 5. Once the domain and fixture semantics are accepted, create a versioned fixture contract and complete missing stress, malformed-input, duplicate-ID and task-lifecycle variants. Map each to requirement IDs and expected outputs.
 6. Use the exact same approved fixture in the Soufflé vs Ascent spike. First implement disposable prototypes on the spike branch; do not create production runtime code yet.
