@@ -1,43 +1,42 @@
-# Experiment: Select the First Helios Domain and Acceptance Fixtures
+# Spike: Local Storage and Provenance
 
-**Type:** Research  
-**Status:** Candidate comparison and synthetic fixture drafted; recommendation proposed; cycle-admission review finding addressed; owner approval pending.  
-**Base:** Current stable `main`.  
-**Owner decision required:** Domain selection after evidence review.
+**Type:** Persistence and data-integrity feasibility experiment  
+**Status:** Not started.
 
 ## Question
 
-Which bounded personal-use domain can demonstrate explicit knowledge acquisition, provenance, deterministic symbolic inference, contradiction handling and uncertainty without requiring broad natural-language understanding or neural cognition?
+Which local persistence design supports transactional knowledge updates, provenance, version history, contradiction records, crash recovery, schema migration, backup/restore and ephemeral-memory separation for a single-user local system?
 
-## Candidate domains to compare
+## Candidates
 
-- Personal technical/project knowledge and dependency facts.
-- Local device inventory and capability reasoning (read-only at first).
-- Structured task/project planning.
-- A bounded engineering knowledge domain with verifiable rules.
+Start with SQLite and compare one alternative only if the workload or platform evidence justifies it. Do not choose a graph database by default.
 
-Do not assume one is selected. Score each against data availability, test-oracle quality, representational complexity, safety, user value, privacy and implementation effort.
+## Required data fixture
 
-## Method
+- Entities, typed claims, relations and source records.
+- Multiple versions of one claim.
+- Supporting and contradicting evidence.
+- Derived claim with premise references.
+- Retraction event and dependent invalidation.
+- Task-scoped memory records with expiry.
+- Separately stored action/security audit record.
 
-1. Define 3–5 representative tasks per candidate.
-2. Create explicit input facts, provenance, expected derived results and negative cases.
-3. Include conflicting, stale, missing and retracted evidence.
-4. Define what Helios must abstain from or ask.
-5. Score each candidate using documented criteria and explain trade-offs.
-6. Select one domain and freeze a versioned golden fixture set.
-7. Map fixtures to HEL-KNO, HEL-SYM, HEL-COG and HEL-EVD requirements.
+## Experiments
+
+- Atomic multi-record updates.
+- Concurrent reader/writer behavior.
+- Crash/restart at transaction boundaries.
+- Schema migration and interrupted migration.
+- Backup/restore integrity and provenance links.
+- Expiry/deletion of ephemeral records and derived indexes.
+- Query and write performance at multiple fixture sizes.
+- WAL/journal mode and synchronous durability trade-offs on target filesystem.
+- Storage corruption and disk-full handling.
 
 ## Deliverables
 
-- Domain comparison report: `experiments/first-domain/DOMAIN_SELECTION_RESEARCH.md`.
-- Proposed first-domain recommendation (owner approval required).
-- Experimental synthetic fixture: `experiments/first-domain/dependency-graph-v0.json`.
-- Expected derivation traces, contradiction, neither/unknown, stale snapshot, retraction and invalid-cycle rejection cases.
-- Phase A acceptance mapping and explicit fixture limitations.
-
-The proposed domain is structured software-project dependency knowledge. It remains a recommendation, not an approved project decision. The fixture is research-only and does not define a normative data contract.
+Schema proposal, reproducible harness, benchmark/fault-injection report, backup/restore test evidence and ADR.
 
 ## Exit criteria
 
-A bounded domain is approved; every fixture has an independently checkable expected result; the fixture set covers provenance, contradiction, retraction, uncertainty and deterministic replay. No production runtime code is merged from this research branch.
+A local storage approach is recommended with explicit durability and migration settings. Ephemeral cognitive data, durable user-approved knowledge and audit records have separate lifecycle controls. No production DB commitment is made without ADR approval.
