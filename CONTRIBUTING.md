@@ -33,7 +33,6 @@ Do not introduce training, fine-tuning, adaptation, learned cognitive embeddings
 
 The master specification is authoritative. Update the decision and status registers when an approved project decision or verified state changes.
 
-
 ## Branch and change workflow
 
 - `main` is the only stable branch. Create a focused offshoot branch from current `main` for research, spikes, architecture or feature work.
@@ -42,3 +41,18 @@ The master specification is authoritative. Update the decision and status regist
 - If implementation conflicts with a specification, stop integration and follow [docs/DEVELOPMENT_LIFECYCLE.md](docs/DEVELOPMENT_LIFECYCLE.md).
 - Follow [docs/BRANCHING_AND_RELEASE.md](docs/BRANCHING_AND_RELEASE.md) and [docs/TESTING_AND_VALIDATION.md](docs/TESTING_AND_VALIDATION.md).
 - Never force-push shared history, bypass branch protection or fabricate required CI checks.
+
+## AI-assisted contributions
+
+AI-assisted research, design, code, tests and documentation are permitted when the contributor discloses their use. Contributors remain responsible for every submitted line and claim.
+
+In the pull request description, state:
+- Whether generative AI or coding agents were used.
+- The tool/model and version where practical.
+- Which parts they assisted with (research, design, code, tests, documentation or review).
+- What human review and independent validation were performed.
+
+Do not submit autonomous bulk changes, unverified generated code, fabricated test evidence, secrets, or material with unknown provenance. Contributors must understand and be able to explain their changes, verify source and licence compatibility, run relevant tests, inspect security implications and respond personally to review feedback. Project-specific rules and upstream licences take precedence.
+
+If no generative AI was used, say: "AI assistance: none."
+
