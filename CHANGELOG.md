@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-05 — First-domain research and handoff
+
+- Merged PR #120 as `6f3585f86012e4037cc531a733851b696de7980a`, adding a comparative first-domain research report and a synthetic software-dependency fixture. This is non-normative research; structured software-project dependency knowledge remains a recommendation, not an approved Phase A domain.
+- Addressed the review finding about recursive reachability on cyclic input by defining a fixture-specific DAG admission invariant and cycle/self-edge rejection cases.
+- Independently checked the fixture's seven positive reachability paths, premise-retraction result, both/neither states, current/historical snapshot distinction and cycle rejection. This did not test a Helios runtime.
+- Added a dated continuation handoff and refreshed repository status/branch registers. Five technology, storage, memory and NPB spike branches remain active; no runtime implementation has started.
+
+
 ## 2026-11-29 — Stable specification baseline integrated
 - Reconciled the master specification's initial vertical slice with the approved Phase A boundary: the first milestone is symbolic facts/provenance/rules/contradiction/ephemeral memory; planning and mock device actions are deferred to a later separately gated milestone.
 

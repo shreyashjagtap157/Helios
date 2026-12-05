@@ -1,6 +1,6 @@
 # Helios Project Status
 
-**As of:** 2026-11-29  
+**As of:** 2026-12-05  
 **Overall status:** Concept and specification only  
 **Implementation:** Not started
 
@@ -55,13 +55,15 @@
 - The repository workflow publishes one stable `docs` check. A November 2 server-side readback reported legacy required contexts (`check`, `test`, `clippy`, `fmt`); later PR metadata reported a blocked mergeability state, but the merge API accepted the merge. Current branch-protection settings cannot be independently read through the available integration, so their exact present state is unresolved.
 - PR #117's two perception-schema findings (digest binding and unique candidate identifiers) were addressed through HEL-PER-009..011, a semantic validation contract and explicit negative/positive test requirements; both review threads were resolved before merge.
 - The merged baseline contains the detailed roadmap, specification/implementation lifecycle, branching/release policy, testing/validation strategy, local deployment plan and semantic observation validation contract.
-- Six focused research/spike branches have been created, each with an `EXPERIMENT.md` scope and exit criteria: first-domain fixtures, Rust core, Datalog comparison, storage/provenance, ephemeral-memory lifecycle and NPB sandbox feasibility.
-- The repository validator passed on the reviewed `main` content revision `197d731b343dfc8c1d8fe88f98552ef3e92e6b99` (run 46277422016); the subsequent status-only refresh is covered by the current CI run.
+- The original six research/spike branches were created with `EXPERIMENT.md` scope and exit criteria. The first-domain research branch was merged through PR #120 on 2026-12-05 as `6f3585f86012e4037cc531a733851b696de7980a`; GitHub automatically deleted that source branch. Five focused spike branches remain active: Rust core, Datalog comparison, storage/provenance, ephemeral-memory lifecycle and NPB sandbox feasibility.
+- PR #120's repository-validation run 47521954365 passed on its final reviewed head. Post-merge repository-validation runs 47522290589 and 47522343771 both passed on `main` commit `6f3585f86012e4037cc531a733851b696de7980a`.
+- The merged first-domain research recommends structured software-project dependency knowledge as the preferred Phase A demonstration domain. This remains a proposal, not an owner-approved project decision. Its synthetic fixture was independently checked for seven positive reachability paths, premise retraction, `both`/`neither`, snapshot filtering and cycle rejection; this is fixture validation, not runtime evidence.
+- After the PR #120 merge, `dev` and all five remaining experiment branches were synchronized with current `main` without force-pushing. `dev` is identical to `main`; each remaining experiment branch is zero commits behind.
 - Because the current branch-protection configuration is not readable through the available integration, the repository owner should manually audit required checks and confirm that they correspond to actual CI jobs. Do not infer that the legacy check migration was saved.
 
 ## Current work phase
 
-Architecture, research and project-governance refinement. The symbolic core, restricted NPB boundary, ephemeral-by-default memory policy, Phase A foundation, semantic observation validation and detailed project roadmap are merged into `main`. The six experiment branches contain plans only; no runtime implementation has started. Phase A remains unimplemented; Rust and a Datalog engine remain candidates pending bounded comparison spikes. No Rust workspace, runtime, model deployment, cognitive memory subsystem or hardware integration has been created.
+Architecture, research and project-governance refinement. The symbolic core, restricted NPB boundary, ephemeral-by-default memory policy, Phase A foundation, semantic observation validation, detailed roadmap and first-domain research artifacts are merged into `main`. The first-domain research is a recommendation only; it does not select or approve a Phase A domain. Five focused technology/security/lifecycle spike branches remain active and contain research plans; no runtime implementation has started. Phase A remains unimplemented; Rust and Datalog engine choices remain candidates pending bounded comparison spikes. No Rust workspace, runtime, model deployment, cognitive memory subsystem or hardware integration has been created.
 
 ## Evidence policy
 
